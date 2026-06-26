@@ -1,0 +1,215 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: var(--color-primary);
+  --color-primary-dark: var(--color-primary-dark);
+  --color-primary-light: var(--color-primary-light);
+  --color-accent: var(--color-accent);
+  --color-accent-light: var(--color-accent-light);
+  --color-alert: var(--color-alert);
+  
+  --font-sans: 'Outfit', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  
+  --animate-gradient-x: gradient-x 15s ease infinite;
+  --animate-pulse-slow: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-spin-slow: spin 20s linear infinite;
+
+  @keyframes gradient-x {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+}
+
+:root {
+  --color-primary: #534AB7;
+  --color-primary-dark: #3F3795;
+  --color-primary-light: #6D64CE;
+  --color-accent: #1D9E75;
+  --color-accent-light: #2AD09A;
+  --color-alert: #D85A30;
+  
+  --bg-base: #F9FAFB;
+  --bg-card: rgba(255, 255, 255, 0.8);
+  --bg-panel: rgba(243, 244, 246, 0.9);
+  --text-base: #1F2937;
+  --text-muted: #4B5563;
+  --border-color: rgba(0, 0, 0, 0.08);
+
+  /* Glassmorphism custom vars for light mode */
+  --glass-bg-panel: rgba(255, 255, 255, 0.7);
+  --glass-bg-card: rgba(255, 255, 255, 0.85);
+  --glass-bg-input: rgba(255, 255, 255, 0.9);
+  --glass-border: rgba(0, 0, 0, 0.08);
+  --glass-text-input: #1F2937;
+  --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.04);
+
+  /* Intercept and override Tailwind gray scales for light mode contrast */
+  --color-gray-100: #F3F4F6;
+  --color-gray-200: #E5E7EB;
+  --color-gray-300: #4B5563;
+  --color-gray-400: #374151;
+  --color-gray-500: #1F2937;
+  --color-gray-600: #111827;
+}
+
+/* Force dark theme by default, or when data-theme="dark" */
+html,
+html[data-theme="dark"] {
+  --color-primary: #6D64CE;
+  --color-primary-dark: #534AB7;
+  --color-primary-light: #8B83E8;
+  --color-accent: #2AD09A;
+  --color-accent-light: #4EEDB8;
+  --color-alert: #E06B43;
+  
+  --bg-base: #0B0A16;
+  --bg-card: rgba(20, 18, 48, 0.45);
+  --bg-panel: rgba(15, 13, 35, 0.65);
+  --text-base: #F3F4F6;
+  --text-muted: #9CA3AF;
+  --border-color: rgba(255, 255, 255, 0.06);
+
+  /* Glassmorphism custom vars for dark mode */
+  --glass-bg-panel: rgba(15, 13, 35, 0.65);
+  --glass-bg-card: rgba(20, 18, 48, 0.45);
+  --glass-bg-input: rgba(10, 9, 24, 0.6);
+  --glass-border: rgba(255, 255, 255, 0.06);
+  --glass-text-input: #F3F4F6;
+  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+
+  /* Restore standard grays for dark mode */
+  --color-gray-100: #F3F4F6;
+  --color-gray-200: #E5E7EB;
+  --color-gray-300: #D1D5DB;
+  --color-gray-400: #9CA3AF;
+  --color-gray-500: #6B7280;
+  --color-gray-600: #4B5563;
+}
+
+/* Global Heading adaptations for contrast */
+main h1, main h2, main h3, main h4, main h5, main h6,
+.glass-panel h1, .glass-panel h2, .glass-panel h3, .glass-panel h4, .glass-panel h5, .glass-panel h6,
+.glass-card h1, .glass-card h2, .glass-card h3, .glass-card h4, .glass-card h5, .glass-card h6 {
+  color: var(--text-base) !important;
+}
+
+/* Custom base styles for theme adaptation */
+html, body {
+  background-color: var(--bg-base);
+  color: var(--text-base);
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(11, 10, 22, 0.5);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(83, 74, 183, 0.3);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(83, 74, 183, 0.6);
+}
+
+/* Premium Glassmorphism Helper Classes */
+.glass-panel {
+  background: var(--glass-bg-panel);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+}
+
+.glass-card {
+  background: var(--glass-bg-card);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-card:hover {
+  border-color: rgba(83, 74, 183, 0.35);
+  box-shadow: 0 12px 40px 0 rgba(83, 74, 183, 0.15);
+  transform: translateY(-2px);
+}
+
+.glass-input {
+  background: var(--glass-bg-input);
+  border: 1px solid var(--glass-border);
+  color: var(--glass-text-input);
+  transition: all 0.2s ease-in-out;
+}
+
+.glass-input:focus {
+  outline: none;
+  border-color: rgba(83, 74, 183, 0.6);
+  background: var(--glass-bg-input);
+  box-shadow: 0 0 0 2px rgba(83, 74, 183, 0.2);
+}
+
+/* Custom interactive glowing classes */
+.glow-effect {
+  position: relative;
+}
+.glow-effect::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  background: linear-gradient(90deg, #534AB7, #1D9E75, #D85A30);
+  border-radius: inherit;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.3s ease-in-out;
+}
+.glow-effect:hover::after {
+  opacity: 0.7;
+}
+
+/* Stagger item entry utility (pure CSS) */
+.stagger-in > * {
+  opacity: 0;
+  transform: translateY(12px);
+  animation: stagger-fade 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.stagger-in > *:nth-child(1) { animation-delay: 0.05s; }
+.stagger-in > *:nth-child(2) { animation-delay: 0.12s; }
+.stagger-in > *:nth-child(3) { animation-delay: 0.19s; }
+.stagger-in > *:nth-child(4) { animation-delay: 0.26s; }
+.stagger-in > *:nth-child(5) { animation-delay: 0.33s; }
+.stagger-in > *:nth-child(6) { animation-delay: 0.40s; }
+
+@keyframes stagger-fade {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Animated Moving Dash Border for drag-drop zone */
+.animated-dash-border {
+  background-image: linear-gradient(90deg, #534AB7 50%, transparent 50%), linear-gradient(90deg, #534AB7 50%, transparent 50%), linear-gradient(0deg, #534AB7 50%, transparent 50%), linear-gradient(0deg, #534AB7 50%, transparent 50%);
+  background-repeat: repeat-x, repeat-x, repeat-y, repeat-y;
+  background-size: 15px 2px, 15px 2px, 2px 15px, 2px 15px;
+  background-position: 0px 0px, 100% 100%, 0px 100%, 100% 0px;
+  animation: border-dance 4s linear infinite;
+}
+
+@keyframes border-dance {
+  0% { background-position: 0px 0px, 100% 100%, 0px 100%, 100% 0px; }
+  100% { background-position: 100% 0px, 0px 100%, 0px 0px, 100% 100%; }
+}

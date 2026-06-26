@@ -1,0 +1,33 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual Environment files
+backend/venv/
+venv/
+ENV/
+env/
+
+# Databases
+backend/skilltwin.db
+backend/chroma_db/
+*.db
+*.sqlite3
+
+# Environment Variables
+.env
+backend/.env
+frontend/.env
+
+# Node.js dependencies
+frontend/node_modules/
+node_modules/
+
+# Production Build output
+frontend/dist/
+dist/
+
+# OS-generated files
+.DS_Store
+Thumbs.db
