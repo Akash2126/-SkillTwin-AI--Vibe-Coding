@@ -136,7 +136,12 @@ Open your browser and navigate to `http://localhost:3000` (or the port specified
 
 ## 📸 Screenshots & Visuals
 
-*(Screenshots placeholders — add your custom assets inside `frontend/public/assets`)*
-- **Digital Career Twin Dashboard**: `/assets/dashboard-mockup.png`
-- **AI Coach Streaming Session**: `/assets/coach-chat-mockup.png`
-- **3D Interview Prep Flashcards**: `/assets/interview-prep-mockup.png`
+- **Digital Career Twin Dashboard**:
+-<img width="1915" height="915" alt="image" src="https://github.com/user-attachments/assets/0e922b1a-5dfa-4225-8d08-1a458b4ccc18" />
+- **AI Coach Streaming Session**:
+- <img width="1919" height="917" alt="image" src="https://github.com/user-attachments/assets/df8e8d13-ca7c-4b3b-9627-a339526e014c" />
+
+- **3D Interview Prep Flashcards**:
+<img width="751" height="598" alt="image" src="https://github.com/user-attachments/assets/3634e673-34ee-478a-a752-206a89d83400" />
+
+  
